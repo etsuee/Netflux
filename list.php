@@ -26,8 +26,11 @@ exit;
       echo "Erreur : " . $e->getMessage();
 
       $alertError = "Echec de la récuperation des films";
-    }
+  }
 
+  if (isset($_GET['deleted'])) {
+    $alertSuccess = "Le film a bien été supprimé";
+  }
 
   include_once('alert.php');
 ?>

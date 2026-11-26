@@ -46,6 +46,27 @@ if ($id === false || $id === null) {
       $alertSuccess = "Le statut a bien été modifié";
     }
 
+    // suppression film
+    if (isset($_POST['delete'])) {
+      $select = $db->prepare('SELECT movie_picture FROM movie WHERE movie_id = ?');
+      $select->execute([$id]);
+      $picture = $select->fetchColumn();
+
+      $delete = $db->prepare('DELETE from movie WHERE movie_id = ?');
+      $delete->execute([$id]);
+
+      $path = 'public/picture/' . $picture;
+
+      if ($picture && file_exists($path)) {
+        unlink($path);
+      }
+
+      header('Location: list.php?deleted=1');
+      exit;
+
+    }
+    
+
 
     $request = $db->prepare('SELECT movie.*,category.category_name 
       FROM category 
@@ -67,32 +88,8 @@ if ($id === false || $id === null) {
 } 
 
 
-// if (isset($_GET['id'])) {
-//   $id = $_GET['id'];
-
-
-//   $alertSuccess = "L'id a bien été recupéré";
-
-//   try { 
-
-//     $request = $db->prepare('SELECT movie.*,category.category_name FROM category  JOIN 
-//     movie ON category.category_id = movie.id_category WHERE movie_id = ?');
-//     $request->execute([$id]);
-//     $movie = $request->fetch();
-
-//   } catch (PDOException $e) { 
-//     echo "Erreur : " . $e->getMessage();
-//   } 
-// } else {
-//   $alertError = "L'id n'a pas pu être récupére";
-// }
-
-
 require('alert.php');
-
 ?>
-
-
 
 
 <main class="container">
@@ -113,6 +110,7 @@ require('alert.php');
       <p>Année : <?= htmlspecialchars($movie['movie_year']) ?></p>  
       <p>Durée : <?= htmlspecialchars($movie['movie_time']) ?></p>  
       <p>Catégorie : <?= htmlspecialchars($movie['category_name']) ?></p>
+      <p>Résumé : <?= htmlspecialchars($movie['movie_summary']) ?></p>
 
       <p>Statut : <?= $movie['movie_is_watched'] === 1 ? 'Vu' : 'Non vu' ?></p>
 
@@ -121,11 +119,7 @@ require('alert.php');
           Pas de note
         <?php } else { ?>
           <?php for ($i = 1; $i <= 5; $i++) { 
-            if ($i  <= $movie['movie_rank']) {
-              echo'★';
-            } else {
-              echo'☆';
-            }
+              echo $i <= $movie['movie_rank'] ? '★' : '☆';
           } ?>
         <?php } ?> 
       </p>
@@ -139,9 +133,7 @@ require('alert.php');
           <select class="form-control" name="rank" id="rank">
             <?php for ($i = 1; $i <= 5; $i++) { ?>
               <option value="<?= $i ?>" <?= $i === $movie['movie_rank'] ? 'selected' : ''?>> 
-
                 <?= $i ?> 
-
               </option>
             <?php } ?>
           </select>
@@ -150,25 +142,22 @@ require('alert.php');
         <button type="submit" name="update_rank" class="btn btn-primary">Enregistrer la note</button>
       </form>
 
-       <!-- form is watched -->
+      <!-- form is watched -->
       <form action="" method="post">
         <button type="submit" name="toggle_is_watched" class="btn btn-primary"> 
           <?= $movie['movie_is_watched'] === 1  ? 'Marquer comme non vu' : 'Marquer comme vu' ?>
         </button>
       </form>
 
-
-
-
-
-      
+      <!-- Bouton "supprimer" -->
+      <form action="" method="post" onsubmit="return confirm('Voulez-vous vraiment supprimer ce film ?');">
+        <button type="submit" name="delete" class="btn btn-danger">Supprimer</button>
+      </form>
 
       <div class="embed-responsive embed-responsive-16by9">
-
         <?php if ($movie['movie_trailer'] != null) { ?>
           <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/<?= htmlspecialchars($movie['movie_trailer'])?>" allowfullscreen></iframe>
         <?php } ?>
-
       </div>
 
     </div>
