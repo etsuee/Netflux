@@ -51,7 +51,8 @@ if (isset($_POST['pseudo'])) {
 
         $_SESSION['user'] = [
           'id' => $id,
-          'pseudo' => $pseudo
+          'pseudo' => $pseudo,
+          'is_admin' => 0
 
         ];
 

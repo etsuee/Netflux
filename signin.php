@@ -23,7 +23,8 @@ if(isset($_POST['email'])) {
 
         $_SESSION['user'] = [
           'id' => $user['user_id'],
-          'pseudo' => $user['user_pseudo']
+          'pseudo' => $user['user_pseudo'],
+          'is_admin' => $user['user_is_admin']
         ];
 
         header('Location: index.php');

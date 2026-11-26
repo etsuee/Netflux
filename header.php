@@ -19,6 +19,12 @@
           <a class="nav-link" href="list.php">Liste</a>
         </li>
 
+        <li class="nav-item">
+          <?php if (!empty($_SESSION['user']['is_admin'])) { ?>
+            <a class="nav-link" href="category.php">Catégories</a>
+          <?php } ?>
+        </li>
+
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             Compte
@@ -26,18 +32,18 @@
 
           <div class="dropdown-menu" aria-labelledby="navbarDropdown">
             <?php if (!isset($_SESSION['user'])) { ?>
-            <a class="dropdown-item" href="signin.php">Connexion</a>
-            <a class="dropdown-item" href="signup.php">Création de compte</a>
+              <a class="dropdown-item" href="signin.php">Connexion</a>
+              <a class="dropdown-item" href="signup.php">Création de compte</a>
             <?php  } else { ?>
-            <a class="dropdown-item" href="index.php?logout=true">Déconnexion</a>
+              <a class="dropdown-item" href="index.php?logout=true">Déconnexion</a>
             <?php } ?>
           </div>
         </li>
 
         <?php if (isset($_SESSION['user'])) { ?>
-        <li class="nav-item">
-          <a class="nav-link disabled" href="#"><?= $_SESSION['user']['pseudo'] ?></a>
-        </li>
+          <li class="nav-item">
+            <a class="nav-link disabled" href="#"><?= $_SESSION['user']['pseudo'] ?></a>
+          </li>
         <?php } ?>
       </ul>
       
