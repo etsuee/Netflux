@@ -111,7 +111,7 @@ if (isset($_POST['title'])) {
 
 
 try { 
-  $request = $db->query('SELECT * FROM category');
+  $request = $db->query('SELECT * FROM category WHERE category_is_archived = 0');
   $categories = $request->fetchAll();
 
 } catch (PDOException $e) { 
